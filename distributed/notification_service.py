@@ -2,7 +2,7 @@ import pika
 import json
 import time
 
-HOST_NAME = 'localhost'
+HOST_NAME = 'rabbitmqserver'
 QUEUE_NAME = 'order_events'
 
 try:
