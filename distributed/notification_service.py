@@ -6,7 +6,6 @@ HOST_NAME = 'rabbitmqserver'
 QUEUE_NAME = 'order_events'
 RABBITMQ_USER = "guest"
 RABBITMQ_PASSWORD = "guest"
-
 connection = None
 
 try:
@@ -44,6 +43,7 @@ try:
             last_message_time = time.monotonic()
 
         else:
+            # Wait for the first message.
             if messages_processed > 0 and last_message_time is not None:
                 idle_time = time.monotonic() - last_message_time
 
@@ -56,7 +56,6 @@ try:
                     break
 
     # input('Press any key')
-
 except pika.exceptions.AMQPConnectionError as e:
     print(f"Connection Error: Could not connect to RabbitMQ on {HOST_NAME}. Please check the server status. Error: {e}")
     

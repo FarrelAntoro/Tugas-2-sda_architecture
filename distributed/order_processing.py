@@ -6,7 +6,6 @@ HOST_NAME = 'rabbitmqserver'
 QUEUE_NAME = 'order_events'
 RABBITMQ_USER = "guest"
 RABBITMQ_PASSWORD = "guest"
-
 connection = None
 
 def publish_message(channel, queue_name, message):
